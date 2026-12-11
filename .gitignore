@@ -1,0 +1,8 @@
+*.exe
+engine
+AGENTS.md
+Discrete Structure/
+.vercel
+node_modules/
+__pycache__/
+.DS_Store

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2b2d31">
+  <title>CS104 Set Operations Calculator</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230f1012'/><rect x='2' y='2' width='12' height='12' fill='%23f5e642'/></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="guide" aria-live="polite">
+      <svg class="bot" viewBox="0 0 16 16" role="img" aria-label="Set the robot" shape-rendering="crispEdges">
+        <g class="bulb"><rect x="7" y="0" width="2" height="1" fill="#f5e642"/></g>
+        <rect x="7" y="1" width="2" height="1" fill="#0f1012"/>
+        <rect x="2" y="2" width="12" height="1" fill="#0f1012"/>
+        <rect x="1" y="3" width="1" height="1" fill="#0f1012"/>
+        <rect x="2" y="3" width="3" height="1" fill="#fff6a1"/>
+        <rect x="5" y="3" width="9" height="1" fill="#f5e642"/>
+        <rect x="14" y="3" width="1" height="1" fill="#0f1012"/>
+        <rect x="1" y="4" width="1" height="1" fill="#0f1012"/>
+        <rect x="2" y="4" width="1" height="1" fill="#f5e642"/>
+        <rect x="3" y="4" width="10" height="1" fill="#0f1012"/>
+        <rect x="13" y="4" width="1" height="1" fill="#f5e642"/>
+        <rect x="14" y="4" width="1" height="1" fill="#0f1012"/>
+        <rect x="0" y="5" width="2" height="1" fill="#0f1012"/>
+        <rect x="2" y="5" width="1" height="1" fill="#f5e642"/>
+        <rect x="3" y="5" width="1" height="1" fill="#0f1012"/>
+        <rect x="6" y="5" width="4" height="1" fill="#0f1012"/>
+        <rect x="12" y="5" width="1" height="1" fill="#0f1012"/>
+        <rect x="13" y="5" width="1" height="1" fill="#f5e642"/>
+        <rect x="14" y="5" width="2" height="1" fill="#0f1012"/>
+        <rect x="0" y="6" width="2" height="1" fill="#0f1012"/>
+        <rect x="2" y="6" width="1" height="1" fill="#f5e642"/>
+        <rect x="3" y="6" width="1" height="1" fill="#0f1012"/>
+        <rect x="6" y="6" width="4" height="1" fill="#0f1012"/>
+        <rect x="12" y="6" width="1" height="1" fill="#0f1012"/>
+        <rect x="13" y="6" width="1" height="1" fill="#f5e642"/>
+        <rect x="14" y="6" width="2" height="1" fill="#0f1012"/>
+        <rect x="0" y="7" width="2" height="1" fill="#0f1012"/>
+        <rect x="2" y="7" width="1" height="1" fill="#f5e642"/>
+        <rect x="3" y="7" width="10" height="1" fill="#0f1012"/>
+        <rect x="13" y="7" width="1" height="1" fill="#f5e642"/>
+        <rect x="14" y="7" width="2" height="1" fill="#0f1012"/>
+        <rect x="1" y="8" width="1" height="1" fill="#0f1012"/>
+        <rect x="2" y="8" width="1" height="1" fill="#f5e642"/>
+        <rect x="3" y="8" width="2" height="1" fill="#0f1012"/>
+        <rect x="5" y="8" width="1" height="1" fill="#fff9bd"/>
+        <rect x="6" y="8" width="4" height="1" fill="#0f1012"/>
+        <rect x="10" y="8" width="1" height="1" fill="#fff9bd"/>
+        <rect x="11" y="8" width="2" height="1" fill="#0f1012"/>
+        <rect x="13" y="8" width="1" height="1" fill="#f5e642"/>
+        <rect x="14" y="8" width="1" height="1" fill="#0f1012"/>
+        <rect x="1" y="9" width="1" height="1" fill="#0f1012"/>
+        <rect x="2" y="9" width="1" height="1" fill="#f5e642"/>
+        <rect x="3" y="9" width="3" height="1" fill="#0f1012"/>
+        <rect x="6" y="9" width="4" height="1" fill="#fff9bd"/>
+        <rect x="10" y="9" width="3" height="1" fill="#0f1012"/>
+        <rect x="13" y="9" width="1" height="1" fill="#f5e642"/>
+        <rect x="14" y="9" width="1" height="1" fill="#0f1012"/>
+        <rect x="1" y="10" width="1" height="1" fill="#0f1012"/>
+        <rect x="2" y="10" width="12" height="1" fill="#c9ad10"/>
+        <rect x="14" y="10" width="1" height="1" fill="#0f1012"/>
+        <rect x="2" y="11" width="12" height="1" fill="#0f1012"/>
+        <rect x="4" y="12" width="1" height="1" fill="#0f1012"/>
+        <rect x="5" y="12" width="6" height="1" fill="#f5e642"/>
+        <rect x="11" y="12" width="1" height="1" fill="#0f1012"/>
+        <rect x="4" y="13" width="1" height="1" fill="#0f1012"/>
+        <rect x="5" y="13" width="6" height="1" fill="#f5e642"/>
+        <rect x="11" y="13" width="1" height="1" fill="#0f1012"/>
+        <rect x="4" y="14" width="8" height="1" fill="#0f1012"/>
+        <rect x="3" y="15" width="3" height="1" fill="#0f1012"/>
+        <rect x="10" y="15" width="3" height="1" fill="#0f1012"/>
+        <rect class="eye" x="4" y="5" width="2" height="2" fill="#fffaad"/>
+        <rect class="eye" x="10" y="5" width="2" height="2" fill="#fffaad"/>
+      </svg>
+      <div class="speech" id="set-message">Hey! I'm Set. Enter Set A and Set B and I'll run the C++ engine for you.</div>
+    </section>
+
+    <section class="panel">
+      <div class="step" data-step="1">
+        <div class="step-head">
+          <p class="step-count">1 / 3</p>
+          <span class="course-badge">CS104 · SET OPERATIONS</span>
+        </div>
+
+        <div class="set-grid">
+          <div class="field-box">
+            <div class="field-top">
+              <label for="input-a">Set A (integers)</label>
+              <span class="card-pill" id="card-a">|A| = 4</span>
+            </div>
+            <input class="text-input" id="input-a" type="text" value="1, 2, 3, 4" placeholder="e.g. 1, 2, 3, 4 (leave blank for empty)">
+            <p class="preview-line" id="preview-a"></p>
+          </div>
+
+          <div class="field-box">
+            <div class="field-top">
+              <label for="input-b">Set B (integers)</label>
+              <span class="card-pill" id="card-b">|B| = 3</span>
+            </div>
+            <input class="text-input" id="input-b" type="text" value="3, 4, 5" placeholder="e.g. 3, 4, 5 (leave blank for empty)">
+            <p class="preview-line" id="preview-b"></p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="button secondary" id="load-example">SECTION 6 EXAMPLE</button>
+          <button type="button" class="button" id="to-operations">NEXT &rarr;</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="2" hidden>
+        <div class="step-head">
+          <p class="step-count">2 / 3</p>
+          <span class="course-badge" id="step2-sets"></span>
+        </div>
+
+        <div class="choices" role="group" aria-label="Choose a set operation">
+          <button type="button" class="choice selected" data-op="union">
+            <strong>Union (A &cup; B)</strong>
+            <span>Elements in A or in B (or both)</span>
+          </button>
+          <button type="button" class="choice" data-op="intersection">
+            <strong>Intersection (A &cap; B)</strong>
+            <span>Elements shared by A and B</span>
+          </button>
+          <button type="button" class="choice" data-op="difference">
+            <strong>Difference (A &minus; B)</strong>
+            <span>Elements in one set only</span>
+          </button>
+          <button type="button" class="choice" data-op="complement">
+            <strong>Complement (A&prime;, B&prime;)</strong>
+            <span>Elements in U not in A or B</span>
+          </button>
+          <button type="button" class="choice" data-op="membership">
+            <strong>Membership (x &isin; A)</strong>
+            <span>Check if an element belongs</span>
+          </button>
+          <button type="button" class="choice" data-op="compare">
+            <strong>Compare (=, &sube;, &sub;)</strong>
+            <span>Equality, subset &amp; proper subset</span>
+          </button>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="button secondary" data-back="1">&larr; BACK</button>
+          <div class="loader" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <button type="button" class="button" id="to-settings">COMPUTE &rarr;</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="3" hidden>
+        <div class="step-head">
+          <p class="step-count">3 / 4</p>
+          <span class="course-badge" id="step3-label">EXTRA INPUT</span>
+        </div>
+
+        <div class="setting" id="complement-setting">
+          <label for="input-u">
+            <span>Universal Set U</span>
+            <span class="card-pill" id="card-u">|U| = 6</span>
+          </label>
+          <input class="text-input" id="input-u" type="text" value="1, 2, 3, 4, 5, 6" placeholder="e.g. 1, 2, 3, 4, 5, 6">
+          <p class="preview-line" id="preview-u"></p>
+          <p class="setting-note">Slide 10 rule: A&prime; = U &minus; A and B&prime; = U &minus; B.</p>
+        </div>
+
+        <div class="setting" id="membership-setting" hidden>
+          <label for="input-x">
+            <span>Element x to check</span>
+            <span class="card-pill">x &isin; Z</span>
+          </label>
+          <input class="text-input" id="input-x" type="number" value="3" step="1">
+          <p class="setting-note">Slide 2 rule: checks whether x &isin; A, x &isin; B, and x &isin; A &cap; B.</p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="button secondary" data-back="2">&larr; BACK</button>
+          <div class="loader" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <button type="button" class="button" id="compute">COMPUTE &rarr;</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="4" hidden>
+        <div class="step-head">
+          <p class="step-count" id="result-step-badge">3 / 3</p>
+          <span class="course-badge" id="result-op-badge"></span>
+        </div>
+
+        <div class="results">
+          <div class="result">
+            <h2 class="result-title">C++ ENGINE OUTPUT</h2>
+            <div class="output-card">
+              <div class="output-list" id="output-list"></div>
+              <div class="rule-box" id="rule-box"></div>
+              <div class="engine-tag">COMPUTED BY C++ &middot; set_operations.h</div>
+            </div>
+          </div>
+
+          <div class="result">
+            <h2 class="result-title">VENN DIAGRAM</h2>
+            <div class="venn-frame">
+              <svg class="venn-svg" id="venn-svg" viewBox="0 0 420 260" role="img" aria-label="Venn diagram of Set A and Set B"></svg>
+              <div class="venn-legend" id="venn-legend"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="button secondary" id="again">&larr; ANOTHER OP</button>
+          <button type="button" class="button" id="new-sets">NEW SETS</button>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const byId = (id) => document.getElementById(id);
+
+    const messages = {
+      1: "Hey! I'm Set. Enter Set A and Set B and I'll run the C++ engine for you.",
+      2: "Pick a Section 6 set operation to run.",
+      3: "Almost there! Enter the extra input for this operation.",
+      4: "Done! Here is the C++ result and Venn diagram."
+    };
+
+    const opTitles = {
+      union: "UNION (A \u222A B)",
+      intersection: "INTERSECTION (A \u2229 B)",
+      difference: "DIFFERENCE (A \u2212 B, B \u2212 A)",
+      complement: "COMPLEMENT (A\u2032, B\u2032)",
+      membership: "MEMBERSHIP (x \u2208 A / B)",
+      compare: "COMPARE SETS (=, \u2286, \u2282)"
+    };
+
+    let currentStep = 1;
+    let operation = "union";
+
+    function hasSettings(op) {
+      return op === "complement" || op === "membership";
+    }
+
+    function parseSetInput(raw) {
+      const trimmed = raw.trim();
+      if (!trimmed) {
+        return { values: [], error: null };
+      }
+      const tokens = trimmed.split(/[\s,]+/).filter(Boolean);
+      const unique = [];
+      for (const token of tokens) {
+        if (!/^-?\d+$/.test(token)) {
+          return { values: [], error: `"${token}" is not an integer.` };
+        }
+        const num = Number(token);
+        if (!Number.isSafeInteger(num) || num < -1000000 || num > 1000000) {
+          return { values: [], error: "Keep integers between -1,000,000 and 1,000,000." };
+        }
+        if (!unique.includes(num)) {
+          unique.push(num);
+        }
+      }
+      if (unique.length > 50) {
+        return { values: [], error: "Please enter at most 50 distinct elements." };
+      }
+      return { values: unique, error: null };
+    }
+
+    function formatSet(arr) {
+      return `{${arr.join(", ")}}`;
+    }
+
+    function setStatus(msg) {
+      byId("status").textContent = msg || "";
+    }
+
+    function updatePreviews() {
+      const a = parseSetInput(byId("input-a").value);
+      const b = parseSetInput(byId("input-b").value);
+      const u = parseSetInput(byId("input-u").value);
+
+      byId("card-a").textContent = a.error ? "INVALID" : `|A| = ${a.values.length}`;
+      byId("card-b").textContent = b.error ? "INVALID" : `|B| = ${b.values.length}`;
+      byId("card-u").textContent = u.error ? "INVALID" : `|U| = ${u.values.length}`;
+
+      byId("preview-a").innerHTML = a.error
+        ? `<span class="verdict-no">${a.error}</span>`
+        : `Distinct elements: <strong>A = ${formatSet(a.values)}</strong>`;
+      byId("preview-b").innerHTML = b.error
+        ? `<span class="verdict-no">${b.error}</span>`
+        : `Distinct elements: <strong>B = ${formatSet(b.values)}</strong>`;
+      byId("preview-u").innerHTML = u.error
+        ? `<span class="verdict-no">${u.error}</span>`
+        : `Distinct elements: <strong>U = ${formatSet(u.values)}</strong>`;
+
+      byId("step2-sets").textContent = `A = ${formatSet(a.values)}  |  B = ${formatSet(b.values)}`;
+      byId("to-operations").disabled = Boolean(a.error || b.error);
+    }
+
+    function updateStepFlow() {
+      const total = hasSettings(operation) ? 4 : 3;
+      document.querySelector('[data-step="1"] .step-count').textContent = "1 / " + total;
+      document.querySelector('[data-step="2"] .step-count').textContent = "2 / " + total;
+      byId("result-step-badge").textContent = `${total} / ${total}`;
+      byId("to-settings").textContent = hasSettings(operation) ? "NEXT \u2192" : "COMPUTE \u2192";
+    }
+
+    function showStep(stepNumber) {
+      currentStep = stepNumber;
+      document.querySelectorAll(".step").forEach((el) => {
+        el.hidden = Number(el.dataset.step) !== stepNumber;
+      });
+      document.querySelector(".app").classList.toggle("wide", stepNumber === 4);
+      byId("set-message").textContent = messages[stepNumber];
+      setStatus("");
+      updateStepFlow();
+    }
+
+    function chooseOperation(nextOp) {
+      operation = nextOp;
+      document.querySelectorAll("[data-op]").forEach((btn) => {
+        btn.classList.toggle("selected", btn.dataset.op === operation);
+      });
+      byId("complement-setting").hidden = operation !== "complement";
+      byId("membership-setting").hidden = operation !== "membership";
+      byId("step3-label").textContent = operation === "complement" ? "UNIVERSAL SET U" : "ELEMENT x";
+      updateStepFlow();
+    }
+
+    function addRow(list, label, value, toneClass = "") {
+      const row = document.createElement("div");
+      row.className = "kv-row";
+
+      const l = document.createElement("div");
+      l.className = "kv-label";
+      l.textContent = label;
+
+      const v = document.createElement("div");
+      v.className = `kv-value ${toneClass}`.trim();
+      v.textContent = value;
+
+      row.appendChild(l);
+      row.appendChild(v);
+      list.appendChild(row);
+    }
+
+    function formatRegionItems(arr, maxShow = 6) {
+      if (!arr || arr.length === 0) return "\u2205";
+      if (arr.length <= maxShow) return arr.join(", ");
+      return `${arr.slice(0, maxShow).join(", ")}, +${arr.length - maxShow}`;
+    }
+
+    function renderVenn(data) {
+      const svg = byId("venn-svg");
+      const legend = byId("venn-legend");
+      const op = data.op;
+      const { onlyA, both, onlyB } = data.venn;
+
+      const shadeA = op === "union" || op === "difference";
+      const shadeBoth = op === "union" || op === "intersection";
+      const shadeB = op === "union";
+      const shadeOuter = op === "complement";
+
+      const fillA = shadeA ? "#f5e642" : "#2b2d31";
+      const fillBoth = shadeBoth ? "#f5e642" : "#2b2d31";
+      const fillB = shadeB ? "#f5e642" : "#2b2d31";
+      const fillBg = shadeOuter ? "rgba(245, 230, 66, 0.22)" : "#1d1e21";
+
+      const txtA = shadeA ? "#0f1012" : "#ecece8";
+      const txtBoth = shadeBoth ? "#0f1012" : "#ecece8";
+      const txtB = shadeB ? "#0f1012" : "#ecece8";
+
+      let extraText = "";
+      if (op === "complement") {
+        extraText = `<text x="20" y="242" fill="#f5e642" font-size="14" font-weight="700">Outside A \u222A B (in U): ${formatRegionItems(data.outside, 8)}</text>`;
+      } else if (op === "difference") {
+        extraText = `<text x="20" y="242" fill="#a4a5a0" font-size="14">Highlighted: A \u2212 B = ${formatSet(data.diffAB)}  |  B \u2212 A = ${formatSet(data.diffBA)}</text>`;
+      } else if (op === "membership") {
+        const where = data.inIntersection ? "in A \u2229 B" : data.inA ? "in A only" : data.inB ? "in B only" : "outside A and B";
+        extraText = `<text x="20" y="242" fill="#f5e642" font-size="14" font-weight="700">x = ${data.x} is ${where}</text>`;
+      } else if (op === "compare") {
+        const rel = data.equal ? "A = B (Equal Sets)" : data.aProperSubsetB ? "A \u2282 B (Proper Subset)" : data.bProperSubsetA ? "B \u2282 A (Proper Subset)" : "Neither is a subset";
+        extraText = `<text x="20" y="242" fill="#f5e642" font-size="14" font-weight="700">${rel}</text>`;
+      }
+
+      svg.innerHTML = `
+        <defs>
+          <clipPath id="clip-a"><circle cx="160" cy="126" r="76"/></clipPath>
+          <clipPath id="clip-b"><circle cx="260" cy="126" r="76"/></clipPath>
+          <mask id="mask-only-a">
+            <rect width="420" height="260" fill="white"/>
+            <circle cx="260" cy="126" r="76" fill="black"/>
+          </mask>
+          <mask id="mask-only-b">
+            <rect width="420" height="260" fill="white"/>
+            <circle cx="160" cy="126" r="76" fill="black"/>
+          </mask>
+        </defs>
+        <rect x="8" y="8" width="404" height="244" fill="${fillBg}" stroke="#0f1012" stroke-width="4"/>
+        <text x="20" y="28" fill="${shadeOuter ? "#f5e642" : "#a4a5a0"}" font-size="15" font-weight="700">${op === "complement" ? "U (|U|=" + data.cardU + ")" : "U"}</text>
+
+        <circle cx="160" cy="126" r="76" fill="${fillA}" mask="url(#mask-only-a)"/>
+        <circle cx="260" cy="126" r="76" fill="${fillB}" mask="url(#mask-only-b)"/>
+        <g clip-path="url(#clip-a)">
+          <circle cx="260" cy="126" r="76" fill="${fillBoth}"/>
+        </g>
+
+        <circle cx="160" cy="126" r="76" fill="none" stroke="#ecece8" stroke-width="3"/>
+        <circle cx="260" cy="126" r="76" fill="none" stroke="#ecece8" stroke-width="3"/>
+
+        <text x="128" y="42" fill="#ecece8" font-size="18" font-weight="700">Set A</text>
+        <text x="256" y="42" fill="#ecece8" font-size="18" font-weight="700">Set B</text>
+
+        <text x="122" y="131" text-anchor="middle" fill="${txtA}" font-size="15" font-weight="700">${formatRegionItems(onlyA, 4)}</text>
+        <text x="210" y="131" text-anchor="middle" fill="${txtBoth}" font-size="15" font-weight="700">${formatRegionItems(both, 4)}</text>
+        <text x="298" y="131" text-anchor="middle" fill="${txtB}" font-size="15" font-weight="700">${formatRegionItems(onlyB, 4)}</text>
+        ${extraText}
+      `;
+
+      legend.innerHTML = `
+        <span><i class="legend-swatch" style="background:#f5e642"></i>Active region</span>
+        <span><i class="legend-swatch" style="background:#2b2d31"></i>Inactive region</span>
+      `;
+    }
+
+    function renderResults(data) {
+      byId("result-op-badge").textContent = opTitles[data.op];
+      const list = byId("output-list");
+      list.innerHTML = "";
+
+      addRow(list, "Input Sets", `A = ${formatSet(data.setA)} (|A|=${data.cardA})   |   B = ${formatSet(data.setB)} (|B|=${data.cardB})`);
+
+      let ruleText = "";
+      if (data.op === "union") {
+        addRow(list, "A \u222A B (Union)", `${formatSet(data.result)}   (|A \u222A B| = ${data.size})`, "highlight");
+        ruleText = "Slide 7: A \u222A B = elements in A or in B (or both), duplicates skipped via contains().";
+      } else if (data.op === "intersection") {
+        addRow(list, "A \u2229 B (Intersection)", `${formatSet(data.result)}   (|A \u2229 B| = ${data.size})`, "highlight");
+        addRow(list, "Disjoint Sets?", data.disjoint ? "Yes (A \u2229 B = \u2205)" : "No (shared elements exist)", data.disjoint ? "verdict-yes" : "");
+        ruleText = "Slide 8: A \u2229 B = elements in A and in B.";
+      } else if (data.op === "difference") {
+        addRow(list, "A \u2212 B", formatSet(data.diffAB), "highlight");
+        addRow(list, "B \u2212 A", formatSet(data.diffBA), "highlight");
+        ruleText = "Slide 9: A \u2212 B = elements in A that are not in B.";
+      } else if (data.op === "complement") {
+        addRow(list, "Universal Set U", `${formatSet(data.setU)}   (|U| = ${data.cardU})`);
+        addRow(list, "A\u2032 = U \u2212 A", formatSet(data.compA), "highlight");
+        addRow(list, "B\u2032 = U \u2212 B", formatSet(data.compB), "highlight");
+        ruleText = "Slide 10: A\u2032 = U \u2212 A (reuses setDifference(U, A)).";
+      } else if (data.op === "membership") {
+        addRow(list, `${data.x} \u2208 A ?`, data.inA ? `True (${data.x} \u2208 A)` : `False (${data.x} \u2209 A)`, data.inA ? "verdict-yes" : "verdict-no");
+        addRow(list, `${data.x} \u2208 B ?`, data.inB ? `True (${data.x} \u2208 B)` : `False (${data.x} \u2209 B)`, data.inB ? "verdict-yes" : "verdict-no");
+        addRow(list, `${data.x} \u2208 (A \u2229 B) ?`, data.inIntersection ? "True (in both)" : "False", data.inIntersection ? "verdict-yes" : "verdict-no");
+        ruleText = "Slide 2: Membership tests x \u2208 S using contains(s, x).";
+      } else if (data.op === "compare") {
+        addRow(list, "Equal Sets (A = B)", data.equal ? "Yes" : "No", data.equal ? "verdict-yes" : "verdict-no");
+        addRow(list, "Subset (A \u2286 B / B \u2286 A)", `A \u2286 B: ${data.aSubsetB ? "Yes" : "No"}   |   B \u2286 A: ${data.bSubsetA ? "Yes" : "No"}`, (data.aSubsetB || data.bSubsetA) ? "verdict-yes" : "");
+        addRow(list, "Proper Subset (A \u2282 B / B \u2282 A)", `A \u2282 B: ${data.aProperSubsetB ? "Yes" : "No"}   |   B \u2282 A: ${data.bProperSubsetA ? "Yes" : "No"}`, (data.aProperSubsetB || data.bProperSubsetA) ? "verdict-yes" : "");
+        ruleText = "Slides 3\u20134: A = B requires equal cardinality and A \u2286 B; A \u2282 B requires |A| < |B| and A \u2286 B.";
+      }
+
+      byId("rule-box").textContent = ruleText;
+      renderVenn(data);
+    }
+
+    async function runCompute(button) {
+      const a = parseSetInput(byId("input-a").value);
+      const b = parseSetInput(byId("input-b").value);
+      if (a.error || b.error) {
+        setStatus(a.error || b.error);
+        return;
+      }
+
+      const payload = { op: operation, setA: a.values, setB: b.values };
+
+      if (operation === "complement") {
+        const u = parseSetInput(byId("input-u").value);
+        if (u.error) {
+          setStatus(u.error);
+          return;
+        }
+        payload.setU = u.values;
+      } else if (operation === "membership") {
+        const xRaw = byId("input-x").value.trim();
+        if (!/^-?\d+$/.test(xRaw)) {
+          setStatus("Enter a valid integer for x.");
+          return;
+        }
+        payload.x = Number(xRaw);
+      }
+
+      const previousLabel = button.textContent;
+      const loader = button.parentElement.querySelector(".loader");
+      button.disabled = true;
+      button.textContent = "RUNNING...";
+      setStatus("");
+      if (loader) loader.hidden = false;
+      document.querySelector(".app").classList.add("is-processing");
+      byId("set-message").textContent = "Running C++ set engine...";
+
+      try {
+        const response = await fetch("/api/compute", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || "Computation failed.");
+        }
+        renderResults(data);
+        showStep(4);
+      } catch (err) {
+        setStatus(err.message || "Computation failed.");
+        byId("set-message").textContent = messages[currentStep];
+      } finally {
+        document.querySelector(".app").classList.remove("is-processing");
+        if (loader) loader.hidden = true;
+        button.disabled = false;
+        button.textContent = previousLabel;
+      }
+    }
+
+    byId("input-a").addEventListener("input", updatePreviews);
+    byId("input-b").addEventListener("input", updatePreviews);
+    byId("input-u").addEventListener("input", updatePreviews);
+
+    byId("load-example").addEventListener("click", () => {
+      byId("input-a").value = "1, 2, 3, 4";
+      byId("input-b").value = "3, 4, 5";
+      byId("input-u").value = "1, 2, 3, 4, 5, 6";
+      updatePreviews();
+    });
+
+    byId("to-operations").addEventListener("click", () => showStep(2));
+
+    document.querySelectorAll("[data-op]").forEach((btn) => {
+      btn.addEventListener("click", () => chooseOperation(btn.dataset.op));
+    });
+
+    byId("to-settings").addEventListener("click", (event) => {
+      if (hasSettings(operation)) {
+        showStep(3);
+      } else {
+        runCompute(event.currentTarget);
+      }
+    });
+
+    byId("compute").addEventListener("click", (event) => runCompute(event.currentTarget));
+
+    document.querySelectorAll("[data-back]").forEach((btn) => {
+      btn.addEventListener("click", () => showStep(Number(btn.dataset.back)));
+    });
+
+    byId("again").addEventListener("click", () => showStep(2));
+    byId("new-sets").addEventListener("click", () => showStep(1));
+
+    updatePreviews();
+    chooseOperation("union");
+    showStep(1);
+  </script>
+</body>
+</html>
