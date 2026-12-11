@@ -16,7 +16,6 @@
   <a href="https://cs104-project.vercel.app">Live Demo</a> &middot;
   <a href="docs/CS104_Discrete_Structures_Report.pdf">PDF Report</a> &middot;
   <a href="docs/Set%20Operations%20Presentation.pdf">Presentation Slides (PDF)</a> &middot;
-  <a href="docs/Set%20Operations%20Presentation.pptx">Presentation Deck (PPTX)</a> &middot;
   <a href="docs/Presentation_Script.md">Presentation Script (AR)</a>
 </p>
 
@@ -63,7 +62,7 @@ When working with sets by hand, common mistakes include keeping repeated element
 | [`set_operations.h`](set_operations.h) | Core C++ set functions (`contains`, `setUnion`, `setIntersection`, `setDifference`, `setComplement`, `isSubset`, `areEqual`, `isProperSubset`). |
 | [`engine.cpp`](engine.cpp) & [`server.js`](server.js) | Runs the C++ functions on user input and sends the results to the web page. |
 | [`public/index.html`](public/index.html) & [`style.css`](public/style.css) | Simple web interface for entering sets, choosing operations, and viewing Venn diagrams. |
-| [`docs/`](docs) | Project [PDF Report](docs/CS104_Discrete_Structures_Report.pdf), [Presentation Slides (PDF)](docs/Set%20Operations%20Presentation.pdf), [Presentation Deck (PPTX)](docs/Set%20Operations%20Presentation.pptx), [Presentation Script (AR)](docs/Presentation_Script.md), and screenshots. |
+| [`docs/`](docs) | Project [PDF Report](docs/CS104_Discrete_Structures_Report.pdf), [Presentation Slides (PDF)](docs/Set%20Operations%20Presentation.pdf), [Presentation Script (AR)](docs/Presentation_Script.md), and screenshots. |
 
 ---
 
