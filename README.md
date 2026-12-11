@@ -22,9 +22,9 @@
 
 <div align="center">
 
-| Student Name | Student ID | Submission Type | Academic Year |
+| Student Name | Student ID | Supervising Professor | Academic Year |
 | :---: | :---: | :---: | :---: |
-| **Mohamed Islam Amin Eltranesy** | `8261771` | **Solo Project** | **2026 / 2027** |
+| **Mohamed Islam Amin Eltranesy** | `8261771` | **Dr. Shahenda Salah Sarhan** | **2026 / 2027** |
 
 </div>
 

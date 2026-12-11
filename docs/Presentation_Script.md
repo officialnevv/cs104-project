@@ -1,6 +1,7 @@
 # CS104 Oral Defense Script — Solo Presentation
 
 - **Course:** CS104 – Discrete Structure (Horus University – Egypt, Faculty of Artificial Intelligence)
+- **Supervising Professor:** Dr. Shahenda Salah Sarhan
 - **Project:** Set Operations Calculator (`https://cs104-project.vercel.app`)
 - **Presenter:** **Mohamed Islam Amin Eltranesy** · **ID:** `8261771` *(Solo Project)*
 - **Target Duration:** ~4 minutes + Live Demo & Q&A
@@ -11,7 +12,7 @@
 
 ## Slide 1 — Title & Intro (~20 sec)
 
-"السلام عليكم يا دكتور. أنا **محمد إسلام أمين الترينيسي**، الكود بتاعي **8261771**، والنهاردة هعرض مشروع مادة **Discrete Structure** بعنوان **Set Operations Calculator**.
+"السلام عليكم يا دكتور شاهندة. أنا **محمد إسلام أمين الترينيسي**، الكود بتاعي **8261771**، والنهاردة هعرض مشروع مادة **Discrete Structure** بعنوان **Set Operations Calculator**.
 
 المشروع عبارة عن تطبيق عملي لكل مفاهيم الـ **Sets** اللي خدناها في **Section 6** مكتوب بالـ **C++**، ومعاه واجهة بسيطة بترسم الـ **Venn Diagram** لكل عملية."
 
@@ -85,7 +86,7 @@
 
 "باختصار، كل مفاهيم **Section 6** متطبقة هنا بكود **C++** واضح وسهل شرحه، ومعاها **Venn Diagram** يوضح النتيجة بصرياً.
 
-شكراً يا دكتور، وتحت أمر حضرتك في أي سؤال."
+شكراً يا دكتور شاهندة، وتحت أمر حضرتك في أي سؤال."
 
 ---
 
